@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirban Maji | IIT Kharagpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --badge-bg: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --badge-bg: #1e293b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Top Bar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Hero / Bio */
+    header {
+      margin-bottom: 3.25rem;
+    }
+
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .bio {
+      font-size: 0.98rem;
+      color: var(--text);
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .section-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .search-box {
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 230px;
+    }
+
+    /* Course Notes Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1rem;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .course-code {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sync-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#notes">Lecture Notes</a>
+        <a href="#research">Research</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark Mode</button>
+    </nav>
+
+    <header id="about">
+      <h1>Anirban Maji</h1>
+      <p class="subtitle">B.Tech (Hons.) in Electronics &amp; Electrical Communication Engineering &middot; IIT Kharagpur</p>
+      <p class="bio">
+        I am a final-year undergraduate student at the Indian Institute of Technology Kharagpur. My academic and research interests lie at the intersection of <strong>mathematical optimization</strong>, <strong>signal processing</strong>, and <strong>computational imaging</strong>. Below is a collection of typeset LaTeX lecture notes and course compendiums compiled from my coursework at IIT Kharagpur.
+      </p>
+      <div class="social-row">
+        <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill-link" href="#notes">Course Notes (PDF)</a>
+      </div>
+    </header>
+
+    <section id="notes">
+      <div class="section-header">
+        <div>
+          <h2>IIT Kharagpur Lecture Notes</h2>
+          <p class="section-note">Automatically compiled from LaTeX source on every Overleaf update.</p>
+        </div>
+        <input type="text" id="noteSearch" class="search-box" placeholder="Filter by course or code..." />
+      </div>
+
+      <div class="notes-grid" id="notesGrid">
+        <!-- Course 1 -->
+        <article class="note-card" data-keywords="ec60007 computational neuroscience hodgkin huxley spike detection">
+          <div>
+            <div class="card-top">
+              <span class="course-code">EC60007</span>
+              <span class="sync-tag">LaTeX PDF</span>
+            </div>
+            <h3 class="card-title">Computational Neuroscience</h3>
+            <p class="card-desc">Comprehensive course compendium covering biophysical neuron models, neural coding, signal detection theory, and exam solutions.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="iit-kgp-notes/Computational_Neuroscience_EC60007.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="iit-kgp-notes/Computational_Neuroscience_EC60007.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- Course 2 -->
+        <article class="note-card" data-keywords="ec61211 pattern recognition machine intelligence prmi clustering">
+          <div>
+            <div class="card-top">
+              <span class="course-code">EC61211</span>
+              <span class="sync-tag">LaTeX PDF</span>
+            </div>
+            <h3 class="card-title">Pattern Recognition &amp; Machine Intelligence</h3>
+            <p class="card-desc">Lecture notes on statistical pattern classification, unsupervised clustering, discriminant functions, and geometric boundaries.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="iit-kgp-notes/Pattern_Recognition_and_Machine_Intelligence_EC61211.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="iit-kgp-notes/Pattern_Recognition_and_Machine_Intelligence_EC61211.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- Course 3 -->
+        <article class="note-card" data-keywords="ec31201 digital signal processing dsp filters dft fft">
+          <div>
+            <div class="card-top">
+              <span class="course-code">EC31201</span>
+              <span class="sync-tag">LaTeX PDF</span>
+            </div>
+            <h3 class="card-title">Digital Signal Processing I</h3>
+            <p class="card-desc">Discrete-time signals and systems, Z-transforms, Discrete Fourier Transform (DFT/FFT), and digital filter design.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="iit-kgp-notes/Digital_Signal_Processing_1_EC31201.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="iit-kgp-notes/Digital_Signal_Processing_1_EC31201.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- Course 4 -->
+        <article class="note-card" data-keywords="ec21208 signals and systems sns fourier laplace lti">
+          <div>
+            <div class="card-top">
+              <span class="course-code">EC21208</span>
+              <span class="sync-tag">LaTeX PDF</span>
+            </div>
+            <h3 class="card-title">Signals and Systems</h3>
+            <p class="card-desc">Continuous and discrete-time LTI systems, convolution, Fourier series/transforms, Laplace transforms, and sampling.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="iit-kgp-notes/Signals_and_Systems_EC21208.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="iit-kgp-notes/Signals_and_Systems_EC21208.pdf" download>Download</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="section-header">
+        <h2>Research Interests</h2>
+      </div>
+      <p class="bio">
+        Bilevel optimization for variational inverse problems, Deep Equilibrium Models (DEQ), primal-dual splitting algorithms, and mathematical foundations of computational imaging.
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; <span id="year"></span> Anirban Maji</span>
+      <span>Hosted on GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle with localStorage persistence
+    const toggleBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      toggleBtn.textContent = "Light Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      }
+    });
+
+    // Live course search filter
+    const searchInput = document.getElementById("noteSearch");
+    const cards = document.querySelectorAll(".note-card");
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        const text = (card.innerText + " " + (card.dataset.keywords || "")).toLowerCase();
+        card.style.display = text.includes(q) ? "flex" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
