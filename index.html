@@ -199,7 +199,7 @@
       color: var(--gold);
     }
 
-    /* Sacred Motto Banner */
+    /* Sacred Sutra Banner */
     .motto-box {
       position: relative;
       margin-top: 1.75rem;
@@ -223,8 +223,7 @@
     .motto-caption {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
@@ -324,6 +323,10 @@
       color: #d6d3cb;
     }
 
+    .item-desc strong {
+      color: var(--text);
+    }
+
     .venue-badge {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
@@ -383,7 +386,7 @@
       margin-bottom: 0.65rem;
     }
 
-    .sync-tag {
+    .file-tag {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.73rem;
       color: var(--subtle);
@@ -529,20 +532,20 @@
             <span class="meta-pill">ORCID: 0009-0001-2589-240X</span>
           </div>
           <p class="bio">
-            I am a final-year undergraduate in <strong>Electronics and Electrical Communication Engineering</strong> at the <strong>Indian Institute of Technology Kharagpur</strong>. My mathematical and engineering work focuses on <strong>variational optimization</strong>, <strong>operator splitting</strong>, <strong>signal processing</strong>, and <strong>computational inverse problems</strong>.
+            I am a final-year B.Tech student in <strong>Electronics and Electrical Communication Engineering</strong> at the <strong>Indian Institute of Technology Kharagpur</strong>. My mathematical and engineering work focuses on <strong>bilevel optimization</strong>, <strong>operator splitting</strong>, <strong>signal processing</strong>, and <strong>computational inverse problems</strong>.
           </p>
           <div class="social-row">
             <a class="pill-link" href="mailto:anirbanmajiofficial@gmail.com">anirbanmajiofficial@gmail.com</a>
             <a class="pill-link" href="https://orcid.org/0009-0001-2589-240X" target="_blank" rel="noopener">ORCID</a>
             <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab" target="_blank" rel="noopener">GitHub</a>
-            <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab/anirbanmaji_website/tree/main/Advait-Vedanta" target="_blank" rel="noopener">Advait-Vedanta Folder</a>
+            <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab/anirbanmaji_website/tree/main/Advait-Vedanta" target="_blank" rel="noopener">Advait-Vedanta Archive</a>
           </div>
         </div>
       </div>
 
       <div class="motto-box">
         <div class="motto-sanskrit" lang="sa">हृदये चित्तसंघट्टाद् स्वापदर्शनम्</div>
-        <div class="motto-caption">Shiva Sutras &mdash; Guiding Sutra</div>
+        <div class="motto-caption">Shiva Sutras &middot; Prathama Adhyaya (Shambhavopaya), Sutra 1.15</div>
       </div>
     </header>
 
@@ -557,12 +560,23 @@
       <div class="stack-list">
         <article class="item-card">
           <div class="item-header">
+            <h3 class="item-title">B.Tech Project (BTP) &mdash; Bilevel Optimization</h3>
+            <span class="code-badge">IIT Kharagpur</span>
+          </div>
+          <p class="item-sub">Supervisor: <strong>Prof. Subhadip Mukherjee</strong> &middot; Department of Electronics and Electrical Communication Engineering, IIT Kharagpur</p>
+          <p class="item-desc">
+            Currently carrying out my B.Tech Project (BTP) on <strong>&ldquo;Adaptive Updating Schedule for Inexact Stochastic Gradient Descent in the Bilevel Optimization Setup&rdquo;</strong>, analyzing convergence guarantees and adaptive inner-loop precision control for variational inverse problems.
+          </p>
+        </article>
+
+        <article class="item-card">
+          <div class="item-header">
             <h3 class="item-title">Research Intern &mdash; Spectrum Lab</h3>
             <span class="code-badge">IISc Bengaluru</span>
           </div>
-          <p class="item-sub">Department of Electrical Engineering, Indian Institute of Science (IISc), Bengaluru</p>
+          <p class="item-sub">Principal Supervisor: <strong>Prof. Chandra Sekhar Seelamantula</strong> &middot; Spectrum Lab, Department of Electrical Engineering, Indian Institute of Science (IISc), Bengaluru</p>
           <p class="item-desc">
-            Worked on Deep Equilibrium Models (DEQ), primal-dual fixed-point algorithms, and bilevel optimization frameworks for solving high-dimensional inverse problems in computational imaging.
+            Visited Spectrum Lab at IISc Bengaluru as a research intern under the supervision of <strong>Prof. Chandra Sekhar Seelamantula</strong>, with PhD scholars <strong>Akash Prabakar</strong> and <strong>Abhishek Shreekant Bhandiwad</strong> guiding the day-to-day research on Deep Equilibrium Models (DEQ) and primal-dual operator splitting for solving inverse problems.
           </p>
         </article>
 
@@ -573,7 +587,7 @@
           </div>
           <p class="item-sub">Akash Prabakar, <strong>Anirban Maji</strong>, Abhishek Shreekant Bhandiwad, Chandra Sekhar Seelamantula</p>
           <p class="item-desc">
-            Collaborative research across the Department of Electrical Engineering (IISc Bengaluru), IIT Kharagpur, and Voxelgrids Innovations Pvt. Ltd.
+            Research carried out at Spectrum Lab, Department of Electrical Engineering, IISc Bengaluru under the supervision of Prof. Chandra Sekhar Seelamantula.
           </p>
         </article>
       </div>
@@ -584,7 +598,7 @@
         <div>
           <div class="section-kicker">02 // Formal Lecture Compendiums</div>
           <h2>IIT Kharagpur Coursework Notes</h2>
-          <p class="section-note">Continuously compiled from LaTeX source via automated CI/CD on every Overleaf push.</p>
+          <p class="section-note">Typeset LaTeX lecture notes and complete exam compendiums.</p>
         </div>
         <input type="text" id="noteSearch" class="search-box" placeholder="Filter course / code..." />
       </div>
@@ -595,7 +609,7 @@
           <div>
             <div class="card-top">
               <span class="code-badge">EC60007</span>
-              <span class="sync-tag">LaTeX &rarr; PDF</span>
+              <span class="file-tag">PDF Compendium</span>
             </div>
             <h3 class="card-title">Computational Neuroscience</h3>
             <p class="card-desc">Rigorous derivations and notes on biophysical neuron dynamics, spike-train encoding, information theory, signal detection theory, and full exam solutions.</p>
@@ -611,7 +625,7 @@
           <div>
             <div class="card-top">
               <span class="code-badge">EC61211</span>
-              <span class="sync-tag">LaTeX &rarr; PDF</span>
+              <span class="file-tag">PDF Notes</span>
             </div>
             <h3 class="card-title">Pattern Recognition &amp; Machine Intelligence</h3>
             <p class="card-desc">Mathematical foundations of Bayesian decision theory, discriminant functions, unsupervised clustering, and geometric classification boundaries.</p>
@@ -627,7 +641,7 @@
           <div>
             <div class="card-top">
               <span class="code-badge">EC31201</span>
-              <span class="sync-tag">LaTeX &rarr; PDF</span>
+              <span class="file-tag">PDF Notes</span>
             </div>
             <h3 class="card-title">Digital Signal Processing I</h3>
             <p class="card-desc">Discrete-time linear systems, Z-domain analysis, Discrete Fourier Transform (DFT/FFT) structures, and digital filter synthesis.</p>
@@ -643,7 +657,7 @@
           <div>
             <div class="card-top">
               <span class="code-badge">EC21208</span>
-              <span class="sync-tag">LaTeX &rarr; PDF</span>
+              <span class="file-tag">PDF Notes</span>
             </div>
             <h3 class="card-title">Signals and Systems</h3>
             <p class="card-desc">Continuous and discrete-time LTI operators, convolution integrals, Fourier analysis, bilateral Laplace transforms, and sampling theorems.</p>
@@ -666,7 +680,7 @@
       </div>
 
       <div class="influence-statement">
-        I have been deeply influenced by <strong>Advaita Vedanta</strong> and <strong>Trika (Kashmir Shaivism)</strong>. Their non-dual inquiry into consciousness, self-abidance, and action without bondage shapes my inner discipline alongside my mathematical work. I am hosting and sharing the complete <strong>Advait-Vedanta</strong> repository here because these texts and reflections have profoundly influenced me.
+        I have been deeply influenced by <strong>Advaita Vedanta</strong> and <strong>Trika (Kashmir Shaivism)</strong>. Their non-dual inquiry into consciousness, self-abidance, and action without bondage shapes my inner discipline alongside my mathematical work. I am hosting and sharing the entire <strong>Advait-Vedanta</strong> repository here because these texts and reflections have profoundly influenced me.
       </div>
 
       <div class="cards-grid" id="advaitGrid">
@@ -675,11 +689,11 @@
           <div>
             <div class="card-top">
               <span class="venue-badge">Karmayoga Handbook</span>
-              <span class="sync-tag">Antaragni.pdf</span>
+              <span class="file-tag">Antaragni.pdf</span>
             </div>
             <div class="card-title-hi" lang="hi">अंतराग्नि &mdash; प्रयास से पूर्णता और पुनः कर्म की यात्रा</div>
-            <h3 class="card-title">Antaragni (By Anirban Maji)</h3>
-            <p class="card-desc">My philosophical handbook on Karmayoga, Gyan Yoga, and non-dual self-inquiry synthesizing the Bhagavad Gita, Ashtavakra Gita, Avadhuta Gita, Mandukya Upanishad, and Shiva Sutras.</p>
+            <h3 class="card-title">Antaragni (अनिर्बाण माजी)</h3>
+            <p class="card-desc">My handbook on Karmayoga, Gyan Yoga, and non-dual self-inquiry synthesizing the Bhagavad Gita, Ashtavakra Gita, Avadhuta Gita, Mandukya Upanishad, and Shiva Sutras.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="Advait-Vedanta/Antaragni.pdf" target="_blank" rel="noopener">View PDF</a>
@@ -692,7 +706,7 @@
           <div>
             <div class="card-top">
               <span class="venue-badge">Trika &middot; Kashmir Shaivism</span>
-              <span class="sync-tag">ShivSutra.pdf</span>
+              <span class="file-tag">ShivSutra.pdf</span>
             </div>
             <div class="card-title-hi" lang="sa">शिवसूत्रम्</div>
             <h3 class="card-title">Shiva Sutras</h3>
@@ -709,7 +723,7 @@
           <div>
             <div class="card-top">
               <span class="venue-badge">Advaita Vedanta</span>
-              <span class="sync-tag">AshtavakraGita.pdf</span>
+              <span class="file-tag">AshtavakraGita.pdf</span>
             </div>
             <div class="card-title-hi" lang="sa">अष्टावक्र गीता</div>
             <h3 class="card-title">Ashtavakra Gita</h3>
@@ -726,7 +740,7 @@
           <div>
             <div class="card-top">
               <span class="venue-badge">Advaita Vedanta</span>
-              <span class="sync-tag">AvadootGita.pdf</span>
+              <span class="file-tag">AvadootGita.pdf</span>
             </div>
             <div class="card-title-hi" lang="sa">अवधूत गीता</div>
             <h3 class="card-title">Avadhuta Gita</h3>
@@ -760,7 +774,7 @@
       });
     });
 
-    // Automatically discover and render any new files added to Advait-Vedanta/
+    // Automatically discover and render everything inside Advait-Vedanta/
     (async function syncAdvaitFolder() {
       const grid = document.getElementById("advaitGrid");
       const existing = new Set(
@@ -791,7 +805,7 @@
             <div>
               <div class="card-top">
                 <span class="venue-badge">Advait-Vedanta Archive</span>
-                <span class="sync-tag">${item.name}</span>
+                <span class="file-tag">${item.name}</span>
               </div>
               <h3 class="card-title">${cleanTitle}</h3>
               <p class="card-desc">Text archived in the Advait-Vedanta directory.</p>
