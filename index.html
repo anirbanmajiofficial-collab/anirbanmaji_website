@@ -6,32 +6,24 @@
   <title>Anirban Maji | IIT Kharagpur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --amber-soft: #fef3c7;
-      --amber-text: #92400e;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --border: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.12);
-      --amber-soft: rgba(251, 191, 36, 0.12);
-      --amber-text: #fbbf24;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --bg: #050608;
+      --bg-elevated: #0b0d12;
+      --surface: #0f1219;
+      --surface-hover: #141822;
+      --border: #1e2330;
+      --border-accent: rgba(217, 119, 6, 0.42);
+      --text: #f3efe6;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --vermilion: #dc2626;
+      --vermilion-soft: rgba(220, 38, 38, 0.14);
+      --gold: #f59e0b;
+      --gold-dim: #d97706;
+      --gold-soft: rgba(245, 158, 11, 0.11);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -40,18 +32,29 @@
       padding: 0;
     }
 
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.08), transparent 48%),
+        radial-gradient(circle at 85% 22%, rgba(245, 158, 11, 0.05), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
       color: var(--text);
-      line-height: 1.65;
-      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 5rem;
+      padding: 2.25rem 1.5rem 5.5rem;
     }
 
     /* Navigation */
@@ -59,17 +62,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.75rem;
+      margin-bottom: 3rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
     .nav-links {
       display: flex;
-      gap: 1.35rem;
-      font-size: 0.9rem;
+      gap: 1.5rem;
+      font-size: 0.88rem;
       font-weight: 500;
       flex-wrap: wrap;
     }
@@ -77,79 +88,89 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .theme-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.38rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      cursor: pointer;
+      color: var(--gold);
     }
 
     /* Hero Section */
     header {
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
     }
 
     .hero-grid {
       display: flex;
       align-items: flex-start;
-      gap: 1.75rem;
-      margin-bottom: 1.4rem;
+      gap: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--vermilion), var(--gold-dim), #1e2330);
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.22);
     }
 
     .avatar {
-      width: 118px;
-      height: 118px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-      box-shadow: var(--shadow);
+      display: block;
+      background: var(--bg-elevated);
     }
 
     h1 {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 2.3rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.85rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 0.4rem;
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 0.98rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
     }
 
     .meta-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
     }
 
     .meta-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.26rem 0.68rem;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--gold);
     }
 
     .bio {
       font-size: 0.96rem;
+      color: #d6d3cb;
+      margin-bottom: 1.3rem;
+    }
+
+    .bio strong {
       color: var(--text);
-      margin-bottom: 1.25rem;
+      font-weight: 600;
     }
 
     .social-row {
@@ -162,46 +183,54 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-elevated);
       color: var(--text);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .pill-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--gold-dim);
+      color: var(--gold);
     }
 
-    /* Motto Banner */
+    /* Sacred Motto Banner */
     .motto-box {
-      margin-top: 1.6rem;
-      padding: 1rem 1.25rem;
-      border-left: 3px solid var(--accent);
-      background: var(--surface);
-      border-radius: 0 8px 8px 0;
+      position: relative;
+      margin-top: 1.75rem;
+      padding: 1.35rem 1.5rem;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.09) 0%, rgba(15, 18, 25, 0.95) 65%);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--vermilion);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
     }
 
     .motto-sanskrit {
       font-family: "Noto Serif Devanagari", serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
     }
 
     .motto-caption {
-      font-size: 0.84rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
     /* Sections */
     section {
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
     }
 
     .section-header {
@@ -210,31 +239,51 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 0.2rem;
     }
 
     h2 {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 1.48rem;
-      font-weight: 600;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     .section-note {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
+      margin-top: 0.15rem;
     }
 
     .search-box {
-      padding: 0.45rem 0.8rem;
-      border-radius: 6px;
+      padding: 0.48rem 0.85rem;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-elevated);
       color: var(--text);
-      font-size: 0.88rem;
-      width: 235px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      width: 250px;
     }
 
-    /* Cards & Lists */
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gold-dim);
+    }
+
+    /* Research Cards */
     .stack-list {
       display: flex;
       flex-direction: column;
@@ -244,8 +293,8 @@
     .item-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
+      border-radius: 6px;
+      padding: 1.35rem;
       box-shadow: var(--shadow);
     }
 
@@ -259,136 +308,175 @@
     }
 
     .item-title {
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       font-weight: 600;
+      color: var(--text);
     }
 
     .item-sub {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .item-desc {
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.91rem;
+      color: #d6d3cb;
     }
 
     .venue-badge {
-      font-size: 0.76rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      background: var(--amber-soft);
-      color: var(--amber-text);
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      background: var(--vermilion-soft);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: #fca5a5;
     }
 
-    /* Course Notes Grid */
-    .notes-grid {
+    .code-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold);
+    }
+
+    /* Grids */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
       gap: 1rem;
     }
 
-    .note-card {
+    .doc-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
+      border-radius: 6px;
+      padding: 1.3rem;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .note-card:hover {
+    .doc-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+    }
+
+    .doc-card.sacred-card {
+      border-top: 2px solid var(--vermilion);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.6rem;
-    }
-
-    .course-code {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      margin-bottom: 0.65rem;
     }
 
     .sync-tag {
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      color: var(--subtle);
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 600;
+      color: var(--text);
       margin-bottom: 0.4rem;
+    }
+
+    .card-title-hi {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
     }
 
     .card-desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin-top: 0.75rem;
     }
 
     .btn-primary, .btn-secondary {
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.42rem 0.85rem;
-      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.46rem 0.9rem;
+      border-radius: 4px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: var(--vermilion);
       color: #ffffff;
     }
 
-    [data-theme="dark"] .btn-primary {
-      color: #0b1120;
+    .btn-primary.gold-btn {
+      background: var(--gold-dim);
+      color: #050608;
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
+      opacity: 0.9;
     }
 
     .btn-secondary {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-elevated);
       color: var(--text);
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    /* Philosophy Influence Statement */
+    .influence-statement {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold-dim);
+      border-radius: 4px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.94rem;
+      color: #e5e0d5;
+    }
+
+    .influence-statement strong {
+      color: var(--gold);
     }
 
     footer {
-      margin-top: 4rem;
+      margin-top: 4.5rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--subtle);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -400,7 +488,7 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .notes-grid {
+      .cards-grid {
         grid-template-columns: 1fr;
       }
       .search-box {
@@ -412,64 +500,69 @@
 <body>
   <div class="container">
     <nav>
+      <span class="nav-brand">23EC10008 // IIT KHARAGPUR</span>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#notes">Lecture Notes</a>
-        <a href="#philosophy">Advaita Vedanta</a>
+        <a href="#notes">Coursework</a>
+        <a href="#philosophy">Advaita &amp; Trika</a>
       </div>
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark Mode</button>
     </nav>
 
     <header id="about">
       <div class="hero-grid">
-        <img
-          class="avatar"
-          src="https://github.com/anirbanmajiofficial-collab.png"
-          alt="Anirban Maji"
-        />
+        <div class="avatar-frame">
+          <img
+            class="avatar"
+            src="https://github.com/anirbanmajiofficial-collab.png"
+            alt="Anirban Maji"
+          />
+        </div>
         <div>
           <h1>Anirban Maji</h1>
           <p class="subtitle">
-            B.Tech (Hons.) in Electronics &amp; Electrical Communication Engineering &middot; IIT Kharagpur
+            Final-Year B.Tech Student &middot; Department of Electronics and Electrical Communication Engineering, IIT Kharagpur
           </p>
           <div class="meta-badges">
-            <span class="meta-pill">Roll No: 23EC10008</span>
-            <span class="meta-pill">CGPA: 9.57 / 10</span>
+            <span class="meta-pill">ROLL: 23EC10008</span>
+            <span class="meta-pill">CGPA: 9.51 / 10</span>
             <span class="meta-pill">ORCID: 0009-0001-2589-240X</span>
           </div>
           <p class="bio">
-            I am a final-year undergraduate student at the Indian Institute of Technology Kharagpur working at the intersection of <strong>mathematical optimization</strong>, <strong>signal processing</strong>, and <strong>computational imaging</strong>.
+            I am a final-year undergraduate in <strong>Electronics and Electrical Communication Engineering</strong> at the <strong>Indian Institute of Technology Kharagpur</strong>. My mathematical and engineering work focuses on <strong>variational optimization</strong>, <strong>operator splitting</strong>, <strong>signal processing</strong>, and <strong>computational inverse problems</strong>.
           </p>
           <div class="social-row">
             <a class="pill-link" href="mailto:anirbanmajiofficial@gmail.com">anirbanmajiofficial@gmail.com</a>
             <a class="pill-link" href="https://orcid.org/0009-0001-2589-240X" target="_blank" rel="noopener">ORCID</a>
             <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab" target="_blank" rel="noopener">GitHub</a>
-            <a class="pill-link" href="#philosophy">Advaita Vedanta</a>
+            <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab/anirbanmaji_website/tree/main/Advait-Vedanta" target="_blank" rel="noopener">Advait-Vedanta Folder</a>
           </div>
         </div>
       </div>
 
       <div class="motto-box">
         <div class="motto-sanskrit" lang="sa">हृदये चित्तसंघट्टाद् स्वापदर्शनम्</div>
-        <div class="motto-caption">Shiva Sutras &mdash; Guiding Motto</div>
+        <div class="motto-caption">Shiva Sutras &mdash; Guiding Sutra</div>
       </div>
     </header>
 
     <section id="research">
       <div class="section-header">
-        <h2>Research Experience &amp; Publications</h2>
+        <div>
+          <div class="section-kicker">01 // Mathematical &amp; Engineering Inquiry</div>
+          <h2>Research Experience &amp; Publications</h2>
+        </div>
       </div>
 
       <div class="stack-list">
         <article class="item-card">
           <div class="item-header">
             <h3 class="item-title">Research Intern &mdash; Spectrum Lab</h3>
-            <span class="course-code">IISc Bengaluru</span>
+            <span class="code-badge">IISc Bengaluru</span>
           </div>
           <p class="item-sub">Department of Electrical Engineering, Indian Institute of Science (IISc), Bengaluru</p>
           <p class="item-desc">
-            Conducted research on Deep Equilibrium Models (DEQ), primal-dual operator splitting, and bilevel optimization methods for solving variational inverse problems in computational imaging.
+            Worked on Deep Equilibrium Models (DEQ), primal-dual fixed-point algorithms, and bilevel optimization frameworks for solving high-dimensional inverse problems in computational imaging.
           </p>
         </article>
 
@@ -480,7 +573,7 @@
           </div>
           <p class="item-sub">Akash Prabakar, <strong>Anirban Maji</strong>, Abhishek Shreekant Bhandiwad, Chandra Sekhar Seelamantula</p>
           <p class="item-desc">
-            Joint work across the Department of Electrical Engineering (IISc Bengaluru), IIT Kharagpur, and Voxelgrids Innovations Pvt. Ltd.
+            Collaborative research across the Department of Electrical Engineering (IISc Bengaluru), IIT Kharagpur, and Voxelgrids Innovations Pvt. Ltd.
           </p>
         </article>
       </div>
@@ -489,73 +582,74 @@
     <section id="notes">
       <div class="section-header">
         <div>
-          <h2>IIT Kharagpur Lecture Notes</h2>
-          <p class="section-note">Automatically compiled from LaTeX source on every Overleaf push.</p>
+          <div class="section-kicker">02 // Formal Lecture Compendiums</div>
+          <h2>IIT Kharagpur Coursework Notes</h2>
+          <p class="section-note">Continuously compiled from LaTeX source via automated CI/CD on every Overleaf push.</p>
         </div>
-        <input type="text" id="noteSearch" class="search-box" placeholder="Filter by course or code..." />
+        <input type="text" id="noteSearch" class="search-box" placeholder="Filter course / code..." />
       </div>
 
-      <div class="notes-grid" id="notesGrid">
+      <div class="cards-grid" id="notesGrid">
         <!-- Course 1 -->
-        <article class="note-card" data-keywords="ec60007 computational neuroscience hodgkin huxley spike detection">
+        <article class="doc-card" data-keywords="ec60007 computational neuroscience hodgkin huxley spike detection">
           <div>
             <div class="card-top">
-              <span class="course-code">EC60007</span>
-              <span class="sync-tag">LaTeX PDF</span>
+              <span class="code-badge">EC60007</span>
+              <span class="sync-tag">LaTeX &rarr; PDF</span>
             </div>
             <h3 class="card-title">Computational Neuroscience</h3>
-            <p class="card-desc">Comprehensive course compendium covering biophysical neuron models, neural coding, signal detection theory, and exam solutions.</p>
+            <p class="card-desc">Rigorous derivations and notes on biophysical neuron dynamics, spike-train encoding, information theory, signal detection theory, and full exam solutions.</p>
           </div>
           <div class="card-actions">
-            <a class="btn-primary" href="iit-kgp-notes/Computational_Neuroscience_EC60007.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-primary gold-btn" href="iit-kgp-notes/Computational_Neuroscience_EC60007.pdf" target="_blank" rel="noopener">View PDF</a>
             <a class="btn-secondary" href="iit-kgp-notes/Computational_Neuroscience_EC60007.pdf" download>Download</a>
           </div>
         </article>
 
         <!-- Course 2 -->
-        <article class="note-card" data-keywords="ec61211 pattern recognition machine intelligence prmi clustering">
+        <article class="doc-card" data-keywords="ec61211 pattern recognition machine intelligence prmi clustering">
           <div>
             <div class="card-top">
-              <span class="course-code">EC61211</span>
-              <span class="sync-tag">LaTeX PDF</span>
+              <span class="code-badge">EC61211</span>
+              <span class="sync-tag">LaTeX &rarr; PDF</span>
             </div>
             <h3 class="card-title">Pattern Recognition &amp; Machine Intelligence</h3>
-            <p class="card-desc">Lecture notes on statistical pattern classification, unsupervised clustering, discriminant functions, and geometric boundaries.</p>
+            <p class="card-desc">Mathematical foundations of Bayesian decision theory, discriminant functions, unsupervised clustering, and geometric classification boundaries.</p>
           </div>
           <div class="card-actions">
-            <a class="btn-primary" href="iit-kgp-notes/Pattern_Recognition_and_Machine_Intelligence_EC61211.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-primary gold-btn" href="iit-kgp-notes/Pattern_Recognition_and_Machine_Intelligence_EC61211.pdf" target="_blank" rel="noopener">View PDF</a>
             <a class="btn-secondary" href="iit-kgp-notes/Pattern_Recognition_and_Machine_Intelligence_EC61211.pdf" download>Download</a>
           </div>
         </article>
 
         <!-- Course 3 -->
-        <article class="note-card" data-keywords="ec31201 digital signal processing dsp filters dft fft">
+        <article class="doc-card" data-keywords="ec31201 digital signal processing dsp filters dft fft">
           <div>
             <div class="card-top">
-              <span class="course-code">EC31201</span>
-              <span class="sync-tag">LaTeX PDF</span>
+              <span class="code-badge">EC31201</span>
+              <span class="sync-tag">LaTeX &rarr; PDF</span>
             </div>
             <h3 class="card-title">Digital Signal Processing I</h3>
-            <p class="card-desc">Discrete-time signals and systems, Z-transforms, Discrete Fourier Transform (DFT/FFT), and digital filter design.</p>
+            <p class="card-desc">Discrete-time linear systems, Z-domain analysis, Discrete Fourier Transform (DFT/FFT) structures, and digital filter synthesis.</p>
           </div>
           <div class="card-actions">
-            <a class="btn-primary" href="iit-kgp-notes/Digital_Signal_Processing_1_EC31201.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-primary gold-btn" href="iit-kgp-notes/Digital_Signal_Processing_1_EC31201.pdf" target="_blank" rel="noopener">View PDF</a>
             <a class="btn-secondary" href="iit-kgp-notes/Digital_Signal_Processing_1_EC31201.pdf" download>Download</a>
           </div>
         </article>
 
         <!-- Course 4 -->
-        <article class="note-card" data-keywords="ec21208 signals and systems sns fourier laplace lti">
+        <article class="doc-card" data-keywords="ec21208 signals and systems sns fourier laplace lti">
           <div>
             <div class="card-top">
-              <span class="course-code">EC21208</span>
-              <span class="sync-tag">LaTeX PDF</span>
+              <span class="code-badge">EC21208</span>
+              <span class="sync-tag">LaTeX &rarr; PDF</span>
             </div>
             <h3 class="card-title">Signals and Systems</h3>
-            <p class="card-desc">Continuous and discrete-time LTI systems, convolution, Fourier series/transforms, Laplace transforms, and sampling.</p>
+            <p class="card-desc">Continuous and discrete-time LTI operators, convolution integrals, Fourier analysis, bilateral Laplace transforms, and sampling theorems.</p>
           </div>
           <div class="card-actions">
-            <a class="btn-primary" href="iit-kgp-notes/Signals_and_Systems_EC21208.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-primary gold-btn" href="iit-kgp-notes/Signals_and_Systems_EC21208.pdf" target="_blank" rel="noopener">View PDF</a>
             <a class="btn-secondary" href="iit-kgp-notes/Signals_and_Systems_EC21208.pdf" download>Download</a>
           </div>
         </article>
@@ -565,29 +659,89 @@
     <section id="philosophy">
       <div class="section-header">
         <div>
-          <h2>Philosophy &amp; Advaita Vedanta</h2>
-          <p class="section-note">Writings on Advaita Vedanta, Shaiva philosophy, and Karmayoga.</p>
+          <div class="section-kicker">03 // Advait-Vedanta Repository Archive</div>
+          <h2>Advaita Vedanta &amp; Trika (Kashmir Shaivism)</h2>
         </div>
+        <a class="pill-link" href="https://github.com/anirbanmajiofficial-collab/anirbanmaji_website/tree/main/Advait-Vedanta" target="_blank" rel="noopener">View Directory on GitHub</a>
       </div>
 
-      <article class="item-card">
-        <div class="item-header">
-          <h3 class="item-title" lang="hi">अंतराग्नि &mdash; प्रयास से पूर्णता और पुनः कर्म की यात्रा (Antaragni)</h3>
-          <span class="course-code">Handbook on Karmayoga</span>
-        </div>
-        <p class="item-sub">By Anirban Maji &middot; IIT Kharagpur</p>
-        <p class="item-desc">
-          A philosophical handbook exploring Karmayoga, Gyan Yoga, and self-inquiry across the Bhagavad Gita, Ashtavakra Gita, Mandukya Upanishad, and Shiva Sutras.
-        </p>
-        <div class="card-actions">
-          <a class="btn-primary" href="Advait-Vedanta/Antaragni.pdf" target="_blank" rel="noopener">View PDF</a>
-          <a class="btn-secondary" href="Advait-Vedanta/Antaragni.pdf" download>Download</a>
-        </div>
-      </article>
+      <div class="influence-statement">
+        I have been deeply influenced by <strong>Advaita Vedanta</strong> and <strong>Trika (Kashmir Shaivism)</strong>. Their non-dual inquiry into consciousness, self-abidance, and action without bondage shapes my inner discipline alongside my mathematical work. I am hosting and sharing the complete <strong>Advait-Vedanta</strong> repository here because these texts and reflections have profoundly influenced me.
+      </div>
+
+      <div class="cards-grid" id="advaitGrid">
+        <!-- 1. Antaragni -->
+        <article class="doc-card sacred-card" data-file="Antaragni.pdf">
+          <div>
+            <div class="card-top">
+              <span class="venue-badge">Karmayoga Handbook</span>
+              <span class="sync-tag">Antaragni.pdf</span>
+            </div>
+            <div class="card-title-hi" lang="hi">अंतराग्नि &mdash; प्रयास से पूर्णता और पुनः कर्म की यात्रा</div>
+            <h3 class="card-title">Antaragni (By Anirban Maji)</h3>
+            <p class="card-desc">My philosophical handbook on Karmayoga, Gyan Yoga, and non-dual self-inquiry synthesizing the Bhagavad Gita, Ashtavakra Gita, Avadhuta Gita, Mandukya Upanishad, and Shiva Sutras.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="Advait-Vedanta/Antaragni.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="Advait-Vedanta/Antaragni.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- 2. ShivSutra -->
+        <article class="doc-card sacred-card" data-file="ShivSutra.pdf">
+          <div>
+            <div class="card-top">
+              <span class="venue-badge">Trika &middot; Kashmir Shaivism</span>
+              <span class="sync-tag">ShivSutra.pdf</span>
+            </div>
+            <div class="card-title-hi" lang="sa">शिवसूत्रम्</div>
+            <h3 class="card-title">Shiva Sutras</h3>
+            <p class="card-desc">Foundational aphorisms of Trika (Kashmir Shaivism) revealed to Vasugupta, delineating Shambhavopaya, Shaktopaya, and Anavopaya.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="Advait-Vedanta/ShivSutra.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="Advait-Vedanta/ShivSutra.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- 3. AshtavakraGita -->
+        <article class="doc-card sacred-card" data-file="AshtavakraGita.pdf">
+          <div>
+            <div class="card-top">
+              <span class="venue-badge">Advaita Vedanta</span>
+              <span class="sync-tag">AshtavakraGita.pdf</span>
+            </div>
+            <div class="card-title-hi" lang="sa">अष्टावक्र गीता</div>
+            <h3 class="card-title">Ashtavakra Gita</h3>
+            <p class="card-desc">Uncompromising non-dual dialogue between Sage Ashtavakra and King Janaka on immediate Self-realization and absolute detachment.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="Advait-Vedanta/AshtavakraGita.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="Advait-Vedanta/AshtavakraGita.pdf" download>Download</a>
+          </div>
+        </article>
+
+        <!-- 4. AvadootGita -->
+        <article class="doc-card sacred-card" data-file="AvadootGita.pdf">
+          <div>
+            <div class="card-top">
+              <span class="venue-badge">Advaita Vedanta</span>
+              <span class="sync-tag">AvadootGita.pdf</span>
+            </div>
+            <div class="card-title-hi" lang="sa">अवधूत गीता</div>
+            <h3 class="card-title">Avadhuta Gita</h3>
+            <p class="card-desc">Dattatreya's radical song of the liberated sage beyond all duality, ritual, and conceptual limitation.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="Advait-Vedanta/AvadootGita.pdf" target="_blank" rel="noopener">View PDF</a>
+            <a class="btn-secondary" href="Advait-Vedanta/AvadootGita.pdf" download>Download</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <footer>
-      <span>&copy; <span id="year"></span> Anirban Maji &middot; Roll No. 23EC10008</span>
+      <span>&copy; <span id="year"></span> Anirban Maji &middot; 23EC10008 &middot; IIT Kharagpur</span>
       <span><a href="mailto:anirbanmajiofficial@gmail.com" style="color: inherit; text-decoration: none;">anirbanmajiofficial@gmail.com</a></span>
     </footer>
   </div>
@@ -595,35 +749,64 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const toggleBtn = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-      toggleBtn.textContent = "Light Mode";
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("theme", "light");
-        toggleBtn.textContent = "Dark Mode";
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
-        toggleBtn.textContent = "Light Mode";
-      }
-    });
-
+    // Coursework search filter
     const searchInput = document.getElementById("noteSearch");
-    const cards = document.querySelectorAll(".note-card");
+    const courseCards = document.querySelectorAll("#notesGrid .doc-card");
     searchInput.addEventListener("input", (e) => {
       const q = e.target.value.toLowerCase().trim();
-      cards.forEach((card) => {
+      courseCards.forEach((card) => {
         const text = (card.innerText + " " + (card.dataset.keywords || "")).toLowerCase();
         card.style.display = text.includes(q) ? "flex" : "none";
       });
     });
+
+    // Automatically discover and render any new files added to Advait-Vedanta/
+    (async function syncAdvaitFolder() {
+      const grid = document.getElementById("advaitGrid");
+      const existing = new Set(
+        Array.from(grid.querySelectorAll("[data-file]")).map((el) => el.dataset.file.toLowerCase())
+      );
+
+      try {
+        const res = await fetch(
+          "https://api.github.com/repos/anirbanmajiofficial-collab/anirbanmaji_website/contents/Advait-Vedanta"
+        );
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        files.forEach((item) => {
+          if (item.type !== "file") return;
+          if (existing.has(item.name.toLowerCase())) return;
+
+          const cleanTitle = item.name
+            .replace(/\.[^/.]+$/, "")
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .replace(/[_-]+/g, " ");
+
+          const card = document.createElement("article");
+          card.className = "doc-card sacred-card";
+          card.dataset.file = item.name;
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="venue-badge">Advait-Vedanta Archive</span>
+                <span class="sync-tag">${item.name}</span>
+              </div>
+              <h3 class="card-title">${cleanTitle}</h3>
+              <p class="card-desc">Text archived in the Advait-Vedanta directory.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="Advait-Vedanta/${encodeURIComponent(item.name)}" target="_blank" rel="noopener">View File</a>
+              <a class="btn-secondary" href="Advait-Vedanta/${encodeURIComponent(item.name)}" download>Download</a>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (_) {
+        // Fails silently if offline or rate-limited; static cards remain visible
+      }
+    })();
   </script>
 </body>
 </html>
