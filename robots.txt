@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anirbanmajiofficial-collab.github.io/anirbanmaji_website/sitemap.xml
