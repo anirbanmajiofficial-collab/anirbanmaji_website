@@ -22,12 +22,22 @@
     "@type": "Person",
     "name": "Anirban Maji",
     "alternateName": "अनिर्बाण माजी",
+    "jobTitle": "Undergraduate Researcher"
     "url": "https://anirbanmajiofficial-collab.github.io/anirbanmaji_website/",
     "image": "https://github.com/anirbanmajiofficial-collab.png",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Indian Institute of Technology Kharagpur"
     },
+    "knowsAbout": [
+      "Bilevel Optimization",
+      "Deep Equilibrium Models",
+      "Inverse Problems",
+      "Computational Imaging",
+      "Signal Processing",
+      "Advaita Vedanta",
+      "Kashmir Shaivism"
+    ],
     "sameAs": [
       "https://github.com/anirbanmajiofficial-collab",
       "https://orcid.org/0009-0001-2589-240X"
@@ -382,7 +392,7 @@
     /* Grids */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
       gap: 1rem;
     }
 
@@ -629,7 +639,7 @@
           <h2>IIT Kharagpur Coursework Notes</h2>
           <p class="section-note">Typeset LaTeX lecture notes, probability monograph, and reference handbook.</p>
         </div>
-        <input type="text" id="noteSearch" class="search-box" placeholder="Filter course / code..." />
+        <input type="text" id="noteSearch" class="search-box" aria-label="Filter coursework notes by course title, code, or topic" placeholder="Filter course / code..." />
       </div>
 
       <div class="cards-grid" id="notesGrid">
@@ -852,6 +862,7 @@
 
         files.forEach((item) => {
           if (item.type !== "file") return;
+          if (item.name.startsWith(".") || item.name.toLowerCase() === "readme.md") return;
           if (existing.has(item.name.toLowerCase())) return;
 
           const cleanTitle = item.name
