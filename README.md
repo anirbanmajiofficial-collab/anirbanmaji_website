@@ -9,7 +9,7 @@ Personal academic homepage, research overview, typeset IIT Kharagpur coursework 
 ## About
 
 * **Name:** Anirban Maji (`अनिर्बाण माजी`)
-* **Program:** Final-Year B.Tech in Electronics and Electrical Communication Engineering, **IIT Kharagpur** (Roll No: `23EC10008`, CGPA: `9.51 / 10`)
+* **Program:** Final-Year B.Tech in Electronics and Electrical Communication Engineering, **IIT Kharagpur** (Roll No: `23EC10008`, CGPA: `9.54 / 10`)
 * **Research Focus:** Bilevel Optimization, Deep Equilibrium Models (DEQ), Primal-Dual Operator Splitting, Signal Processing, and Computational Inverse Problems
 * **Profiles:** [ORCID (`0009-0001-2589-240X`)](https://orcid.org/0009-0001-2589-240X) · [LinkedIn](https://www.linkedin.com/in/anirbanmajiofficial) · [GitHub](https://github.com/anirbanmajiofficial-collab) · [Email](mailto:anirbanmajiofficial@gmail.com)
 
